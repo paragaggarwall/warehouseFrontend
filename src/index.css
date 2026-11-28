@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #17212b;
+  --color-muted: #52606d;
+  --color-floor: #e8ebee;
+  --color-line: #c5ccd3;
+  --color-safety: #f2b705;
+  --color-free: #e3f4e8;
+  --color-free-ink: #11602e;
+  --color-full: #ad231c;
+  --color-focus: #1d5fd6;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-sign: 'Barlow Semi Condensed', 'Barlow', ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-floor font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Floor-tape stripes mark the transfer point. */
+@utility hazard-tape {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-safety) 0 7px,
+    var(--color-ink) 7px 14px
+  );
+}
