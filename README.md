@@ -1,9 +1,10 @@
 # warehouse-ui
 
 React and TypeScript frontend for the warehouse management application. The API is a
-separate Django repository 
+separate Django repository,
 [warehouseBackend](https://github.com/paragaggarwall/warehouseBackend); see its
-[README](https://github.com/paragaggarwall/warehouseBackend/blob/master/README.md) for setup.; see its README for setup.
+[README](https://github.com/paragaggarwall/warehouseBackend/blob/master/README.md) for
+setup.
 
 **Status: in progress.** All screens and the Playwright tests work. Hosting and the
 design and AI usage documents are not done yet.
