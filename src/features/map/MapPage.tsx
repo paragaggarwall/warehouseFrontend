@@ -13,7 +13,7 @@ import { useGetMapQuery } from './mapApi'
 import { UnloadDialog } from './UnloadDialog'
 
 // Other people's changes must appear within five seconds.
-const POLL_MS = 3000
+const POLL_MS = 10000
 
 type OpenDialog =
   | { type: 'location'; code: string }

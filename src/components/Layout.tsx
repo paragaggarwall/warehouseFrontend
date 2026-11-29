@@ -18,7 +18,7 @@ export function Layout({ user, children }: { user: User; children: ReactNode }) 
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh overflow-hidden">
       <header className="bg-ink text-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <span className="font-sign text-xl font-bold">Warehouse</span>
@@ -33,7 +33,7 @@ export function Layout({ user, children }: { user: User; children: ReactNode }) 
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
+      <main className="mx-auto max-w-3xl px-4 py-2">{children}</main>
     </div>
   )
 }
