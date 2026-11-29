@@ -12,7 +12,7 @@ import { signedIn } from './authSlice'
 
 export function LoginPage() {
   const dispatch = useAppDispatch()
-  const { token, expired } = useAppSelector((state) => state.auth)
+  const { token, ended } = useAppSelector((state) => state.auth)
   const location = useLocation()
   const [login, { isLoading, error }] = useLoginMutation()
   const [username, setUsername] = useState('')
@@ -39,7 +39,7 @@ export function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <h1 className="font-sign text-3xl font-bold">Sign in to the warehouse</h1>
 
-          {expired && !problem && (
+          {ended === 'expired' && !problem && (
             <Alert tone="warning">Your session ended. Sign in again.</Alert>
           )}
           {problem && (

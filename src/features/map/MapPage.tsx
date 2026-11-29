@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { useOutletContext } from 'react-router'
 
-import { readApiError } from '../../api/errors'
 import type { Pallet, User } from '../../api/types'
-import { Alert } from '../../components/Alert'
 import { Button } from '../../components/Button'
+import { NotLoaded, StaleWarning } from '../../components/QueryStatus'
 import { canOperateStock } from '../auth/permissions'
 import { FloorGrid, Legend } from './FloorGrid'
 import { LoadDialog } from './LoadDialog'
@@ -13,7 +12,7 @@ import { useGetMapQuery } from './mapApi'
 import { UnloadDialog } from './UnloadDialog'
 
 // Other people's changes must appear within five seconds.
-const POLL_MS = 10000
+const POLL_MS = 3000
 
 type OpenDialog =
   | { type: 'location'; code: string }
@@ -31,15 +30,7 @@ export function MapPage() {
     refetchOnReconnect: true,
   })
 
-  if (!map) {
-    if (!error) return <p role="status">Loading the map…</p>
-    return (
-      <div className="space-y-3">
-        <Alert tone="error">Could not load the map. {readApiError(error).message}</Alert>
-        <Button onClick={refetch}>Try again</Button>
-      </div>
-    )
-  }
+  if (!map) return <NotLoaded what="the map" error={error} onRetry={refetch} />
 
   const operator = canOperateStock(user.role)
   const occupied = map.locations.filter((location) => location.pallet).length
@@ -62,12 +53,7 @@ export function MapPage() {
         )}
       </div>
 
-      {error && (
-        <Alert tone="warning">
-          Cannot refresh the map. Showing it as of{' '}
-          {new Date(fulfilledTimeStamp ?? 0).toLocaleTimeString()}. Retrying.
-        </Alert>
-      )}
+      {error && <StaleWarning what="the map" since={fulfilledTimeStamp} />}
 
       <FloorGrid map={map} onSelect={(code) => setDialog({ type: 'location', code })} />
       <Legend />

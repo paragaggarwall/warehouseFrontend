@@ -1,5 +1,6 @@
 import type { Pallet, StorageLocation } from '../../api/types'
 import { Button } from '../../components/Button'
+import { formatDateTime } from '../../components/format'
 import { Modal } from '../../components/Modal'
 
 interface Props {
@@ -10,9 +11,6 @@ interface Props {
   onUnload: (pallet: Pallet) => void
   onClose: () => void
 }
-
-const formatTime = (value: string) =>
-  new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 export function LocationDialog({ location, canOperate, onLoad, onUnload, onClose }: Props) {
   const { code, pallet } = location
@@ -26,7 +24,7 @@ export function LocationDialog({ location, canOperate, onLoad, onUnload, onClose
             ['Barcode', pallet.barcode],
             ['Item', pallet.item_name],
             ['Quantity', pallet.quantity.toLocaleString()],
-            ['Loaded', formatTime(pallet.loaded_at)],
+            ['Loaded', formatDateTime(pallet.loaded_at)],
             ['Loaded by', pallet.loaded_by],
           ].map(([label, value]) => (
             <div key={label} className="contents">

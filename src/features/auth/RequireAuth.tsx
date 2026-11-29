@@ -7,7 +7,7 @@ import { useGetMeQuery } from './authApi'
 
 /** Guards the signed-in pages and hands them the current user. */
 export function RequireAuth() {
-  const token = useAppSelector((state) => state.auth.token)
+  const { token, ended } = useAppSelector((state) => state.auth)
   const location = useLocation()
   // Polling picks up a role change or removed access without a page reload.
   const { data: user, isError, isFetching, refetch } = useGetMeQuery(undefined, {
@@ -16,7 +16,9 @@ export function RequireAuth() {
   })
 
   if (!token) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    // After a deliberate sign-out, the next person should not land on the last page.
+    const state = ended === 'signedOut' ? undefined : { from: location.pathname }
+    return <Navigate to="/login" replace state={state} />
   }
 
   if (!user) {

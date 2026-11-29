@@ -10,6 +10,9 @@
   --color-free-ink: #11602e;
   --color-full: #ad231c;
   --color-focus: #1d5fd6;
+  /* Chart series. Checked for colour-blind separation and contrast on white. */
+  --color-chart-occupied: #ad231c;
+  --color-chart-free: #3f9e62;
   --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
   --font-sign: 'Barlow Semi Condensed', 'Barlow', ui-sans-serif, sans-serif;
 }

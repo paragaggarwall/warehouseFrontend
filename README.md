@@ -3,9 +3,15 @@
 React and TypeScript frontend for the warehouse management application. The API is a
 separate Django repository (`warehouse-api`); see its README for setup.
 
-**Status: in progress.** Sign-in, the warehouse map, pallet details, load and unload
-work. The shuttle, dashboard and user administration screens, the Playwright tests and
-the project documents are not written yet.
+**Status: in progress.** All screens work. The Playwright tests, hosting and the
+project documents are not done yet.
+
+| Page | Roles | Shows |
+| --- | --- | --- |
+| Map | all | Floor grid, pallet details; load and unload for technicians and admins |
+| Shuttle | all | Identifier, status, battery |
+| Dashboard | auditor, admin | Counts, 7-day chart, pallets in stock, recent movements |
+| Users | admin | Create users, change roles, set passwords, remove access |
 
 ## Requirements
 
@@ -49,10 +55,13 @@ The API's `CORS_ALLOWED_ORIGINS` must include the address you open the UI on.
 | `src/app` | Redux store and typed hooks |
 | `src/features/auth` | Sign-in, session, role checks |
 | `src/features/map` | Floor grid, dialogs, map requests |
-| `src/components` | Shared layout, buttons, dialog, messages |
+| `src/features/shuttle` | Shuttle status page |
+| `src/features/dashboard` | Dashboard and chart |
+| `src/features/users` | User administration |
+| `src/components` | Shared layout, table, buttons, dialog, messages |
 
 ## Libraries
 
-React, React Router, Redux Toolkit (RTK Query), Headless UI, Tailwind CSS, Vite and
-TypeScript. The Barlow and Barlow Semi Condensed fonts are bundled through Fontsource
+React, React Router, Redux Toolkit (RTK Query), Headless UI, Recharts, Tailwind CSS,
+Vite and TypeScript. The Barlow and Barlow Semi Condensed fonts are bundled through Fontsource
 (SIL Open Font License).

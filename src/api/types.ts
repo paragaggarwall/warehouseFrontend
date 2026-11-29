@@ -48,3 +48,45 @@ export interface LoadPalletInput {
   quantity: number
   location: string
 }
+
+export interface Shuttle {
+  code: string
+  status: string
+  status_label: string
+  battery_percent: number
+  updated_at: string
+}
+
+export interface DayOccupancy {
+  /** Calendar day in the warehouse time zone, as YYYY-MM-DD. */
+  date: string
+  occupied: number
+  free: number
+}
+
+export interface Movement {
+  type: 'load' | 'unload'
+  pallet_id: number
+  pallet_number: string
+  item_name: string
+  location: string
+  at: string
+  by: string
+}
+
+export interface Dashboard {
+  generated_at: string
+  time_zone: string
+  current: { total: number; occupied: number; free: number; total_quantity: number }
+  history: DayOccupancy[]
+  pallets: Pallet[]
+  recent_movements: Movement[]
+}
+
+/** What user administration shows (ManagedUserSerializer). */
+export interface ManagedUser extends User {
+  is_active: boolean
+  date_joined: string
+}
+
+export type AssignableRole = Exclude<Role, 'admin'>

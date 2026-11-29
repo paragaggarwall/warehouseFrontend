@@ -16,6 +16,8 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    // The chart library takes the single bundle past Vite's default 500 kB notice.
+    build: { chunkSizeWarningLimit: 900 },
     define: {
       __API_BASE_URL__: JSON.stringify((configured || LOCAL_API).replace(/\/+$/, '')),
     },
